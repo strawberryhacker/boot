@@ -1,0 +1,15 @@
+#ifndef REGBUS_H
+#define REGBUS_H
+
+//------------------------------------------------------------------------------
+#define REGBUS_BASE_ADDR     XPAR_REGBUS_BASEADDR
+#define REGBUS_SPIO_OFFSET   0x00004000
+#define REGBUS_TIMER_OFFSET  0x00005000
+
+#define SPIO_RECONFIGURE_ME     (REGBUS_SPIO_OFFSET + 0x0018)
+#define RECONFIGURE_ME_PATTERN  0xCF6DCF6D
+
+#define TIMER_STOPWATCH0_LSB    (REGBUS_TIMER_OFFSET + 0x0100)
+#define TIMER_STOPWATCH0_RESET  (REGBUS_TIMER_OFFSET + 0x0108)
+
+#endif

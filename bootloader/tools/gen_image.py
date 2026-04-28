@@ -5,7 +5,6 @@ PHDR_MAX = 32
 MAGIC = 0xf1a20000
 
 def crc32(data: bytes) -> int:
-    """Return standard CRC32 as used by zlib.crc32."""
     return zlib.crc32(data) & 0xFFFFFFFF
 
 def wrap_elf(elf_filename: str, output_filename: str):
@@ -67,5 +66,4 @@ def wrap_elf(elf_filename: str, output_filename: str):
     print(f"Wrapper CRC: {wrapper_crc:08X}")
 
 
-file = "data/main_app_strip_all"
-wrap_elf(file + ".elf", file + ".srec")
+wrap_elf('../bin.elf', '../bin.elf.wrap')
